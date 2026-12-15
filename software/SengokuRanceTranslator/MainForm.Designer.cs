@@ -9,7 +9,7 @@ partial class MainForm
     private IContainer? components = null;
 
     private TableLayoutPanel _root = null!;
-    private Panel _toolbar = null!;
+    private FlowLayoutPanel _toolbar = null!;
     private FlatButton _btnExtract = null!;
     private FlatButton _btnBuildCatalog = null!;
     private FlatButton _btnImport = null!;
@@ -60,7 +60,7 @@ partial class MainForm
     private ModernCheckBox _chkTranslatable = null!;
     private FlatButton _btnShow = null!;
 
-    private Panel _bulk = null!;
+    private FlowLayoutPanel _bulk = null!;
     private Label _lblBulkSelection = null!;
     private FlatButton _btnApproved = null!;
     private FlatButton _btnSkip = null!;
@@ -91,7 +91,7 @@ partial class MainForm
     {
         components = new Container();
         _root = new TableLayoutPanel();
-        _toolbar = new Panel();
+        _toolbar = new FlowLayoutPanel();
         _btnExtract = new FlatButton();
         _btnBuildCatalog = new FlatButton();
         _btnImport = new FlatButton();
@@ -122,7 +122,7 @@ partial class MainForm
         _leftPanel = new Panel();
         _rightPanel = new Panel();
         _grid = new DoubleBufferedDataGridView();
-        _bulk = new Panel();
+        _bulk = new FlowLayoutPanel();
         _lblBulkSelection = new Label();
         _btnApproved = new FlatButton();
         _btnSkip = new FlatButton();
@@ -196,18 +196,22 @@ partial class MainForm
         _toolbar.Controls.Add(_btnCompare);
         _toolbar.Controls.Add(_btnInstall);
         _toolbar.Dock = DockStyle.Fill;
+        _toolbar.FlowDirection = FlowDirection.LeftToRight;
         _toolbar.Location = new Point(3, 3);
         _toolbar.Name = "_toolbar";
+        _toolbar.Padding = new Padding(9, 2, 0, 2);
         _toolbar.Size = new Size(1158, 39);
         _toolbar.TabIndex = 0;
+        _toolbar.WrapContents = false;
         // 
         // _btnExtract
         // 
-        _btnExtract.AutoSize = false;
-        _btnExtract.Location = new Point(9, 2);
+        _btnExtract.AutoSize = true;
+_btnExtract.Location = new Point(9, 2);
+_btnExtract.Margin = new Padding(0, 0, 6, 0);
         _btnExtract.Name = "_btnExtract";
         _btnExtract.Padding = new Padding(6, 2, 6, 2);
-        _btnExtract.Size = new Size(104, 35);
+_btnExtract.Size = new Size(100, 35);
         _btnExtract.TabIndex = 0;
         _btnExtract.Tag = "primary";
         _btnExtract.Text = "Extract text";
@@ -215,11 +219,12 @@ partial class MainForm
         // 
         // _btnBuildCatalog
         // 
-        _btnBuildCatalog.AutoSize = false;
-        _btnBuildCatalog.Location = new Point(119, 2);
+        _btnBuildCatalog.AutoSize = true;
+_btnBuildCatalog.Location = new Point(115, 2);
+_btnBuildCatalog.Margin = new Padding(0, 0, 6, 0);
         _btnBuildCatalog.Name = "_btnBuildCatalog";
         _btnBuildCatalog.Padding = new Padding(6, 2, 6, 2);
-        _btnBuildCatalog.Size = new Size(184, 35);
+_btnBuildCatalog.Size = new Size(168, 35);
         _btnBuildCatalog.TabIndex = 1;
         _btnBuildCatalog.Tag = "primary";
         _btnBuildCatalog.Text = "Create/Update catalog";
@@ -227,11 +232,12 @@ partial class MainForm
         // 
         // _btnImport
         // 
-        _btnImport.AutoSize = false;
-        _btnImport.Location = new Point(309, 2);
+        _btnImport.AutoSize = true;
+_btnImport.Location = new Point(289, 2);
+_btnImport.Margin = new Padding(0, 0, 6, 0);
         _btnImport.Name = "_btnImport";
         _btnImport.Padding = new Padding(6, 2, 6, 2);
-        _btnImport.Size = new Size(111, 35);
+_btnImport.Size = new Size(107, 35);
         _btnImport.TabIndex = 2;
         _btnImport.Tag = "primary";
         _btnImport.Text = "Compile AIN";
@@ -239,11 +245,12 @@ partial class MainForm
         // 
         // _btnCompare
         // 
-        _btnCompare.AutoSize = false;
-        _btnCompare.Location = new Point(426, 2);
+        _btnCompare.AutoSize = true;
+_btnCompare.Location = new Point(402, 2);
+_btnCompare.Margin = new Padding(0, 0, 6, 0);
         _btnCompare.Name = "_btnCompare";
         _btnCompare.Padding = new Padding(6, 2, 6, 2);
-        _btnCompare.Size = new Size(110, 35);
+_btnCompare.Size = new Size(106, 35);
         _btnCompare.TabIndex = 3;
         _btnCompare.Tag = "primary";
         _btnCompare.Text = "Validate AIN";
@@ -252,10 +259,11 @@ partial class MainForm
         // _btnInstall
         // 
         _btnInstall.AutoSize = true;
-        _btnInstall.Location = new Point(542, 2);
+_btnInstall.Location = new Point(514, 2);
+_btnInstall.Margin = new Padding(0, 0, 0, 0);
         _btnInstall.Name = "_btnInstall";
         _btnInstall.Padding = new Padding(6, 2, 6, 2);
-        _btnInstall.Size = new Size(145, 35);
+_btnInstall.Size = new Size(149, 35);
         _btnInstall.TabIndex = 4;
         _btnInstall.Tag = "primary";
         _btnInstall.Text = "Install to test copy";
@@ -581,14 +589,18 @@ partial class MainForm
         _bulk.Controls.Add(_btnClear);
         _bulk.Controls.Add(_btnReclassify);
         _bulk.Dock = DockStyle.Top;
+        _bulk.FlowDirection = FlowDirection.LeftToRight;
         _bulk.Location = new Point(3, 85);
         _bulk.Name = "_bulk";
+        _bulk.Padding = new Padding(9, 2, 0, 2);
         _bulk.Size = new Size(1144, 39);
         _bulk.TabIndex = 1;
+        _bulk.WrapContents = false;
         // 
         // _lblBulkSelection
         // 
-        _lblBulkSelection.Location = new Point(9, 11);
+        _lblBulkSelection.Location = new Point(9, 8);
+        _lblBulkSelection.Margin = new Padding(0, 6, 6, 0);
         _lblBulkSelection.Name = "_lblBulkSelection";
         _lblBulkSelection.Size = new Size(112, 23);
         _lblBulkSelection.TabIndex = 0;
@@ -597,11 +609,12 @@ partial class MainForm
         // 
         // _btnTodo
         // 
-        _btnTodo.AutoSize = false;
-        _btnTodo.Location = new Point(121, 2);
+        _btnTodo.AutoSize = true;
+_btnTodo.Location = new Point(127, 2);
+_btnTodo.Margin = new Padding(0, 0, 6, 0);
         _btnTodo.Name = "_btnTodo";
         _btnTodo.Padding = new Padding(6, 2, 6, 2);
-        _btnTodo.Size = new Size(97, 35);
+_btnTodo.Size = new Size(93, 35);
         _btnTodo.TabIndex = 1;
         _btnTodo.Tag = "secondary";
         _btnTodo.Text = "Mark todo";
@@ -609,11 +622,12 @@ partial class MainForm
         // 
         // _btnTranslated
         // 
-        _btnTranslated.AutoSize = false;
-        _btnTranslated.Location = new Point(224, 2);
+        _btnTranslated.AutoSize = true;
+_btnTranslated.Location = new Point(226, 2);
+_btnTranslated.Margin = new Padding(0, 0, 6, 0);
         _btnTranslated.Name = "_btnTranslated";
         _btnTranslated.Padding = new Padding(6, 2, 6, 2);
-        _btnTranslated.Size = new Size(130, 35);
+_btnTranslated.Size = new Size(126, 35);
         _btnTranslated.TabIndex = 2;
         _btnTranslated.Tag = "secondary";
         _btnTranslated.Text = "Mark translated";
@@ -621,11 +635,12 @@ partial class MainForm
         // 
         // _btnApproved
         // 
-        _btnApproved.AutoSize = false;
-        _btnApproved.Location = new Point(360, 2);
+        _btnApproved.AutoSize = true;
+_btnApproved.Location = new Point(358, 2);
+_btnApproved.Margin = new Padding(0, 0, 6, 0);
         _btnApproved.Name = "_btnApproved";
         _btnApproved.Padding = new Padding(6, 2, 6, 2);
-        _btnApproved.Size = new Size(127, 35);
+_btnApproved.Size = new Size(123, 35);
         _btnApproved.TabIndex = 3;
         _btnApproved.Tag = "secondary";
         _btnApproved.Text = "Mark approved";
@@ -633,11 +648,12 @@ partial class MainForm
         // 
         // _btnSkip
         // 
-        _btnSkip.AutoSize = false;
-        _btnSkip.Location = new Point(493, 2);
+        _btnSkip.AutoSize = true;
+_btnSkip.Location = new Point(487, 2);
+_btnSkip.Margin = new Padding(0, 0, 6, 0);
         _btnSkip.Name = "_btnSkip";
         _btnSkip.Padding = new Padding(6, 2, 6, 2);
-        _btnSkip.Size = new Size(93, 35);
+_btnSkip.Size = new Size(89, 35);
         _btnSkip.TabIndex = 4;
         _btnSkip.Tag = "secondary";
         _btnSkip.Text = "Mark skip";
@@ -645,11 +661,12 @@ partial class MainForm
         // 
         // _btnClear
         // 
-        _btnClear.AutoSize = false;
-        _btnClear.Location = new Point(592, 2);
+        _btnClear.AutoSize = true;
+_btnClear.Location = new Point(582, 2);
+_btnClear.Margin = new Padding(0, 0, 6, 0);
         _btnClear.Name = "_btnClear";
         _btnClear.Padding = new Padding(6, 2, 6, 2);
-        _btnClear.Size = new Size(134, 35);
+_btnClear.Size = new Size(130, 35);
         _btnClear.TabIndex = 5;
         _btnClear.Tag = "secondary";
         _btnClear.Text = "Clear translation";
@@ -657,11 +674,12 @@ partial class MainForm
         // 
         // _btnReclassify
         // 
-        _btnReclassify.AutoSize = false;
-        _btnReclassify.Location = new Point(732, 2);
+        _btnReclassify.AutoSize = true;
+_btnReclassify.Location = new Point(718, 2);
+_btnReclassify.Margin = new Padding(0, 0, 0, 0);
         _btnReclassify.Name = "_btnReclassify";
         _btnReclassify.Padding = new Padding(6, 2, 6, 2);
-        _btnReclassify.Size = new Size(102, 35);
+_btnReclassify.Size = new Size(102, 35);
         _btnReclassify.TabIndex = 6;
         _btnReclassify.Tag = "secondary";
         _btnReclassify.Text = "Reclassify";
@@ -686,11 +704,11 @@ partial class MainForm
         // 
         // _btnPrev
         // 
-        _btnPrev.Location = new Point(8, 5);
-        _btnPrev.Margin = new Padding(0, 0, 6, 0);
+_btnPrev.Location = new Point(8, 5);
+_btnPrev.Margin = new Padding(0, 0, 6, 0);
         _btnPrev.Name = "_btnPrev";
         _btnPrev.Padding = new Padding(6, 2, 6, 2);
-        _btnPrev.Size = new Size(96, 35);
+_btnPrev.Size = new Size(96, 35);
         _btnPrev.TabIndex = 0;
         _btnPrev.Tag = "secondary";
         _btnPrev.Text = "Previous";
@@ -722,11 +740,11 @@ partial class MainForm
         // 
         // _btnNext
         // 
-        _btnNext.Location = new Point(339, 5);
-        _btnNext.Margin = new Padding(0);
+_btnNext.Location = new Point(339, 5);
+_btnNext.Margin = new Padding(0, 0, 0, 0);
         _btnNext.Name = "_btnNext";
         _btnNext.Padding = new Padding(6, 2, 6, 2);
-        _btnNext.Size = new Size(90, 35);
+_btnNext.Size = new Size(90, 35);
         _btnNext.TabIndex = 3;
         _btnNext.Tag = "secondary";
         _btnNext.Text = "Next";

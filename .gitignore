@@ -2,6 +2,7 @@
 software/SengokuRanceTranslator/bin/
 software/SengokuRanceTranslator/obj/
 software/SengokuRanceTranslator/dist/
+software/SengokuRanceTranslator/dist-single/
 software/SengokuRanceTranslator/artifacts/
 
 # Visual Studio user files
