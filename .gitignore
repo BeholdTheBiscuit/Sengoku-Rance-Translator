@@ -1,0 +1,25 @@
+# Build output
+software/SengokuRanceTranslator/bin/
+software/SengokuRanceTranslator/obj/
+software/SengokuRanceTranslator/dist/
+software/SengokuRanceTranslator/artifacts/
+
+# Visual Studio user files
+*.user
+.vs/
+
+# Temporary files
+*.tmp
+*.bak
+*.orig
+~$*
+
+# Generated pipeline content (keep only the .gitkeep placeholders)
+build/*
+!build/.gitkeep
+text/extracted/*
+!text/extracted/.gitkeep
+text/catalog/*
+!text/catalog/.gitkeep
+tools/alice-tools/*
+!tools/alice-tools/.gitkeep
