@@ -14,12 +14,67 @@ public static class Theme
     public static readonly Color Muted = Color.FromArgb(138, 146, 158);
     public static readonly Color Border = Color.FromArgb(52, 58, 67);
 
+    /// <summary>
+    /// UI font family present on the current system. Segoe UI ships with
+    /// Windows but is absent from a stock Wine prefix, where GDI then falls
+    /// back to an unrelated serif face and the whole UI looks jagged.
+    /// Tahoma (Windows) / Arial are present in both, so they are used there.
+    /// </summary>
+    /// <summary>True when running under Wine/Proton (Lutris, Steam Deck, ...).</summary>
+    public static readonly bool IsWine =
+        !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WINEPREFIX")) ||
+        !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WINEARCH")) ||
+        IsRunningUnderWine();
+
+    private static readonly string UiFamilyName = ResolveUiFamily();
+
+    private static string ResolveUiFamily()
+    {
+        // Under Wine, GDI font enumeration reports Segoe UI even though no
+        // Segoe UI face exists in the prefix, so the check below would still
+        // pick it and rendering falls back to a serif face. Wine/Lutris
+        // launches always carry WINEPREFIX in the environment; prefer the
+        // sans faces bundled in the prefix there.
+        bool underWine = IsWine;
+        string[] candidates = underWine
+            ? new[] { "Tahoma", "Arial", "Liberation Sans" }
+            : new[] { "Segoe UI", "Tahoma", "Arial" };
+
+        try
+        {
+            var installed = new System.Drawing.Text.InstalledFontCollection().Families;
+            foreach (string candidate in candidates)
+            {
+                if (installed.Any(f => string.Equals(f.Name, candidate, StringComparison.OrdinalIgnoreCase)))
+                    return candidate;
+            }
+        }
+        catch
+        {
+            // Fall through to the default below.
+        }
+        return candidates[0];
+    }
+
+    // Wine's ntdll exports wine_get_version; real Windows ntdll does not.
+    [System.Runtime.InteropServices.DllImport("ntdll.dll", EntryPoint = "wine_get_version")]
+    private static extern IntPtr WineGetVersion();
+
+    private static bool IsRunningUnderWine()
+    {
+        try { return WineGetVersion() != IntPtr.Zero; }
+        catch { return false; }
+    }
+
+    public static Font UiFont(float size, FontStyle style = FontStyle.Regular) =>
+        new(UiFamilyName, size, style);
+
     /// <summary>Applies the dark theme to the form and all child controls.</summary>
     public static void Apply(Form form)
     {
         form.BackColor = Background;
         form.ForeColor = Text;
-        form.Font = new Font("Segoe UI", 9.5f);
+        form.Font = UiFont(9.5f);
         ApplyControl(form);
     }
 
@@ -103,7 +158,7 @@ public static class Theme
         b.FlatAppearance.MouseDownBackColor = primary ? AccentHover : Border;
         b.BackColor = primary ? Accent : Surface2;
         b.ForeColor = Text;
-        b.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+        b.Font = UiFont(9.5f, FontStyle.Bold);
         b.Cursor = Cursors.Hand;
     }
 
@@ -134,7 +189,7 @@ public static class Theme
         dg.ColumnHeadersDefaultCellStyle.ForeColor = Text;
         dg.ColumnHeadersDefaultCellStyle.SelectionBackColor = Accent;
         dg.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
-        dg.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9f, FontStyle.Bold);
+        dg.ColumnHeadersDefaultCellStyle.Font = UiFont(9f, FontStyle.Bold);
         dg.RowsDefaultCellStyle.BackColor = Surface;
         dg.RowsDefaultCellStyle.ForeColor = Text;
         dg.RowsDefaultCellStyle.SelectionBackColor = Accent;

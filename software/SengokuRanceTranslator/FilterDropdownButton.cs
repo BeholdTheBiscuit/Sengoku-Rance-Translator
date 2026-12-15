@@ -50,7 +50,7 @@ public sealed class FilterDropdownButton : Button
             ShowImageMargin = true,
             BackColor = Theme.Surface,
             ForeColor = Theme.Text,
-            Font = new Font("Segoe UI", 9.5f),
+            Font = Theme.UiFont(9.5f),
             ImageScalingSize = new Size(14, 14),
             Renderer = new PopupRenderer(),
         };
@@ -139,7 +139,7 @@ public sealed class FilterDropdownButton : Button
         UseVisualStyleBackColor = false;
         BackColor = Theme.Surface;
         ForeColor = Theme.Text;
-        Font = new Font("Segoe UI", 9.5f);
+        Font = Theme.UiFont(9.5f);
         Cursor = Cursors.Hand;
         FlatAppearance.BorderSize = 1;
         FlatAppearance.BorderColor = Theme.Border;

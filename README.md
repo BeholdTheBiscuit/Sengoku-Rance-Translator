@@ -12,7 +12,7 @@ The translator handles **text only**. It is not designed for translating images:
 
 1. Download the release build (or clone this repository and build from source, see Requirements).
 2. Make sure `alice.exe` is available (for example in `tools\alice-tools\alice.exe`), and that you have your own game copy available. The repository includes empty `tools\`, `text\` and `build\` folders as placeholders: put your files there, or anywhere you like, and set the paths in the app.
-3. Run the portable executable (`SengokuRanceTranslator.exe`), or from the repository root:
+3. In the release build, run `app\SengokuRanceTranslator.exe` (keep the `app` folder next to `tools\`, `text\` and `build\`), or from the repository root build and run from source:
 
    ```powershell
    dotnet run --project .\software\SengokuRanceTranslator\SengokuRanceTranslator.csproj -c Release

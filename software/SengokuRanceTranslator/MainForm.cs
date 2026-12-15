@@ -27,6 +27,9 @@ public sealed partial class MainForm : Form
         Application.AddMessageFilter(_searchFocusFilter);
         _searchFocusFilter.SearchBox = _txtSearch;
         ConfigureGrid();
+        _rightPanel.Resize += (_, _) => LayoutSidePanel();
+        _txtOriginal.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        _txtTranslation.Anchor = AnchorStyles.Top | AnchorStyles.Left;
         LoadPathsToUi();
         Log("Ready. Project folder: " + _paths.Root);
         AutoLoadCatalog();
@@ -320,9 +323,41 @@ public sealed partial class MainForm : Form
 
     // ---- Lifecycle ----
 
+    /// <summary>
+    /// Lays out the Original/Translation side panel explicitly. The designer
+    /// positions were absolute with mixed anchoring, which under Wine could
+    /// leave Translation a few pixels high until the window was resized.
+    /// </summary>
+    private void LayoutSidePanel()
+    {
+        int width = _rightPanel.ClientSize.Width;
+        int height = _rightPanel.ClientSize.Height;
+        if (width < 40 || height < 80) return;
+
+        const int margin = 8;
+        const int gap = 6;
+        int labelHeight = Math.Max(_lblOriginal.Height, _lblTranslation.Height);
+        int boxWidth = width - margin * 2;
+        int boxesHeight = height - margin * 2 - labelHeight * 2 - gap * 3;
+        if (boxesHeight < 40) return;
+
+        int originalHeight = Math.Max(40, boxesHeight * 42 / 100);
+        int translationHeight = Math.Max(40, boxesHeight - originalHeight);
+
+        _lblOriginal.Location = new Point(margin, margin);
+        _txtOriginal.Location = new Point(margin, margin + labelHeight + gap);
+        _txtOriginal.Size = new Size(boxWidth, originalHeight);
+
+        int translationLabelTop = _txtOriginal.Bottom + gap;
+        _lblTranslation.Location = new Point(margin, translationLabelTop);
+        _txtTranslation.Location = new Point(margin, translationLabelTop + labelHeight + gap);
+        _txtTranslation.Size = new Size(boxWidth, translationHeight);
+    }
+
     protected override void OnShown(EventArgs e)
     {
         base.OnShown(e);
+        LayoutSidePanel();
         InstallScrollBars();
         // Do not focus the first button on startup: focus the search box.
         ActiveControl = _txtSearch;

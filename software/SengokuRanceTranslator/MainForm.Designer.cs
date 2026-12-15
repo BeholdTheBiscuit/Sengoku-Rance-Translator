@@ -328,7 +328,7 @@ _btnInstall.Size = new Size(149, 35);
         _lblAlice.Margin = new Padding(3, 0, 3, 3);
         _lblAlice.Name = "_lblAlice";
         _lblAlice.Padding = new Padding(0, 0, 6, 0);
-        _lblAlice.Size = new Size(70, 23);
+        _lblAlice.Size = new Size(92, 23);
         _lblAlice.TextAlign = ContentAlignment.MiddleLeft;
         _lblAlice.TabIndex = 0;
         _lblAlice.Text = "alice.exe:";
@@ -350,7 +350,7 @@ _btnInstall.Size = new Size(149, 35);
         _btnBrowseAlice.Size = new Size(32, 23);
         _btnBrowseAlice.TabIndex = 2;
         _btnBrowseAlice.Tag = "secondary";
-        _btnBrowseAlice.Text = "…";
+        _btnBrowseAlice.Text = "...";
         _btnBrowseAlice.Click += BtnBrowseAlice_Click;
         // 
         // _lblBase
@@ -361,7 +361,7 @@ _btnInstall.Size = new Size(149, 35);
         _lblBase.Margin = new Padding(3, 0, 3, 3);
         _lblBase.Name = "_lblBase";
         _lblBase.Padding = new Padding(0, 0, 6, 0);
-        _lblBase.Size = new Size(72, 23);
+        _lblBase.Size = new Size(104, 23);
         _lblBase.TextAlign = ContentAlignment.MiddleLeft;
         _lblBase.TabIndex = 3;
         _lblBase.Text = "Base AIN:";
@@ -383,7 +383,7 @@ _btnInstall.Size = new Size(149, 35);
         _btnBrowseBase.Size = new Size(32, 23);
         _btnBrowseBase.TabIndex = 5;
         _btnBrowseBase.Tag = "secondary";
-        _btnBrowseBase.Text = "…";
+        _btnBrowseBase.Text = "...";
         _btnBrowseBase.Click += BtnBrowseBase_Click;
         // 
         // _lblProbe
@@ -394,7 +394,7 @@ _btnInstall.Size = new Size(149, 35);
         _lblProbe.Margin = new Padding(3, 0, 3, 3);
         _lblProbe.Name = "_lblProbe";
         _lblProbe.Padding = new Padding(0, 0, 6, 0);
-        _lblProbe.Size = new Size(68, 23);
+        _lblProbe.Size = new Size(96, 23);
         _lblProbe.TextAlign = ContentAlignment.MiddleLeft;
         _lblProbe.TabIndex = 6;
         _lblProbe.Text = "Test AIN:";
@@ -416,7 +416,7 @@ _btnInstall.Size = new Size(149, 35);
         _btnBrowseProbe.Size = new Size(32, 23);
         _btnBrowseProbe.TabIndex = 8;
         _btnBrowseProbe.Tag = "secondary";
-        _btnBrowseProbe.Text = "…";
+        _btnBrowseProbe.Text = "...";
         _btnBrowseProbe.Click += BtnBrowseProbe_Click;
         // 
         // _lblExtract
@@ -427,7 +427,7 @@ _btnInstall.Size = new Size(149, 35);
         _lblExtract.Margin = new Padding(3, 0, 3, 3);
         _lblExtract.Name = "_lblExtract";
         _lblExtract.Padding = new Padding(0, 0, 6, 0);
-        _lblExtract.Size = new Size(108, 23);
+        _lblExtract.Size = new Size(124, 23);
         _lblExtract.TextAlign = ContentAlignment.MiddleLeft;
         _lblExtract.TabIndex = 9;
         _lblExtract.Text = "Extracts folder:";
@@ -449,7 +449,7 @@ _btnInstall.Size = new Size(149, 35);
         _btnBrowseExtract.Size = new Size(32, 23);
         _btnBrowseExtract.TabIndex = 11;
         _btnBrowseExtract.Tag = "secondary";
-        _btnBrowseExtract.Text = "…";
+        _btnBrowseExtract.Text = "...";
         _btnBrowseExtract.Click += BtnBrowseExtract_Click;
         // 
         // _lblCatalog
@@ -460,7 +460,7 @@ _btnInstall.Size = new Size(149, 35);
         _lblCatalog.Margin = new Padding(3, 0, 3, 3);
         _lblCatalog.Name = "_lblCatalog";
         _lblCatalog.Padding = new Padding(0, 0, 6, 0);
-        _lblCatalog.Size = new Size(108, 23);
+        _lblCatalog.Size = new Size(124, 23);
         _lblCatalog.TextAlign = ContentAlignment.MiddleLeft;
         _lblCatalog.TabIndex = 12;
         _lblCatalog.Text = "Catalog folder:";
@@ -482,7 +482,7 @@ _btnInstall.Size = new Size(149, 35);
         _btnBrowseCatalog.Size = new Size(32, 23);
         _btnBrowseCatalog.TabIndex = 14;
         _btnBrowseCatalog.Tag = "secondary";
-        _btnBrowseCatalog.Text = "…";
+        _btnBrowseCatalog.Text = "...";
         _btnBrowseCatalog.Click += BtnBrowseCatalog_Click;
         // 
         // _lblBuild
@@ -493,7 +493,7 @@ _btnInstall.Size = new Size(149, 35);
         _lblBuild.Margin = new Padding(3, 0, 3, 3);
         _lblBuild.Name = "_lblBuild";
         _lblBuild.Padding = new Padding(0, 0, 6, 0);
-        _lblBuild.Size = new Size(90, 23);
+        _lblBuild.Size = new Size(110, 23);
         _lblBuild.TextAlign = ContentAlignment.MiddleLeft;
         _lblBuild.TabIndex = 15;
         _lblBuild.Text = "Build folder:";
@@ -515,7 +515,7 @@ _btnInstall.Size = new Size(149, 35);
         _btnBrowseBuild.Size = new Size(32, 23);
         _btnBrowseBuild.TabIndex = 17;
         _btnBrowseBuild.Tag = "secondary";
-        _btnBrowseBuild.Text = "…";
+        _btnBrowseBuild.Text = "...";
         _btnBrowseBuild.Click += BtnBrowseBuild_Click;
         // 
         // _catalogPage
@@ -757,7 +757,7 @@ _btnNext.Size = new Size(90, 35);
         _btnColumns.Margin = new Padding(6, 0, 0, 0);
         _btnColumns.Name = "_btnColumns";
         _btnColumns.Padding = new Padding(6, 2, 6, 2);
-        _btnColumns.Size = new Size(90, 35);
+        _btnColumns.Size = new Size(108, 35);
         _btnColumns.TabIndex = 4;
         _btnColumns.Tag = "secondary";
         _btnColumns.Text = "Columns";
@@ -871,14 +871,14 @@ _btnNext.Size = new Size(90, 35);
         _chkTranslatable.AutoSize = false;
         _chkTranslatable.Location = new Point(835, 8);
         _chkTranslatable.Name = "_chkTranslatable";
-        _chkTranslatable.Size = new Size(132, 23);
+        _chkTranslatable.Size = new Size(168, 23);
         _chkTranslatable.TabIndex = 8;
         _chkTranslatable.Text = "Only translatable";
         // 
         // _btnShow
         // 
         _btnShow.AutoSize = true;
-        _btnShow.Location = new Point(974, 4);
+        _btnShow.Location = new Point(1010, 4);
         _btnShow.Name = "_btnShow";
         _btnShow.Padding = new Padding(6, 2, 6, 2);
         _btnShow.Size = new Size(58, 29);
