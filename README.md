@@ -7,6 +7,17 @@ The translator handles **text only**. It is not designed for translating images:
 ![Sengoku Rance Translator](Screenshot/Screenshot.JPG)
 
 > **Development note:** This program was built entirely with AI-assisted development (“vibe coding”). The initial `todo`/`skip` classification of the catalog strings was likewise produced with AI assistance, with manual spot-checks on doubtful strings. The **Purpose** values are intentionally not populated yet: they remain `unknown` until classification is done separately.
+>
+> ⚠️ **Important limitation — read before translating:**  
+> This tool only catalogues and edits **raw text strings**. It does **not** show:
+> - Character/speaker names
+> - Window/scene grouping markers (the A/R codes that tell you which lines appear together in the same dialogue window)
+> - Visual line breaks (`@` in the dump are shown as literal text, not rendered)
+> - Source context (script offsets, command codes, control codes)
+>   
+> For actual translation work you **must** cross-reference with **sys4lang** (or the original game script) to know who says what, where a line appears, and how lines group into windows. Translating blindly from this tool alone will produce context errors.
+>   
+> This is a **1.0 infrastructure release** (extract → catalogue → edit → compile → install works). Whether and how context-aware features will be added is **undecided**: it may require restructuring the pipeline to use sys4lang instead of AliceTools, and there is no timeline. If you need to translate now, use this tool only as the editing backend while reading the script in sys4lang.
 
 ## Quick start
 

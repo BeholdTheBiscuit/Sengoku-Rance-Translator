@@ -19,6 +19,7 @@ First release of the Sengoku Rance Translator, a Windows desktop app for transla
 - Accented characters are currently avoided (apostrophe-based ASCII spelling was accepted in-game); full accent/encoding support is postponed.
 - Purpose values are intentionally not populated yet: they remain `unknown` until classification is done separately.
 - This program was built entirely with AI-assisted development (“vibe coding”); the initial `todo`/`skip` catalog classification was likewise AI-assisted, with manual spot-checks on doubtful strings.
+- ⚠️ **Context not shown:** the catalog contains raw strings only — no speaker names, no window/scene grouping (A/R markers), no rendered line breaks, no script offsets. For real translation you must read the script in **sys4lang** (or the original game) to know who says what and which lines share a window. This is an infrastructure 1.0; whether and how context-aware features will be added is **undecided** (may require restructuring the pipeline to use sys4lang instead of AliceTools) and there is no timeline.
 
 ## Requirements
 
